@@ -189,9 +189,9 @@ function LeadForm({ lang }: { lang: Lang }) {
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") ?? "").trim();
     const phone = String(fd.get("phone") ?? "").trim();
-    if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) return toast.error(t.errFields);
+    if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) { toast.error(t.errFields); return; }
     const answer = Number(fd.get("answer"));
-    if (answer !== cap.a + cap.b) { setCap(newCaptcha()); return toast.error(t.errCaptcha); }
+    if (answer !== cap.a + cap.b) { setCap(newCaptcha()); toast.error(t.errCaptcha); return; }
     setLoading(true);
     try {
       const res = await send({ data: {
