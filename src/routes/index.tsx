@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ORG } from "@/lib/legal";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -170,7 +172,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-deep py-8 text-center text-sm text-deep-foreground/60">© {new Date().getFullYear()} {t.footer}</footer>
+      <SiteFooter lang={lang} />
     </div>
   );
 }
@@ -190,12 +192,13 @@ function LeadForm({ lang }: { lang: Lang }) {
     const name = String(fd.get("name") ?? "").trim();
     const phone = String(fd.get("phone") ?? "").trim();
     if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) { toast.error(t.errFields); return; }
+    if (fd.get("consent") !== "on") { toast.error(t.errConsent); return; }
     const answer = Number(fd.get("answer"));
     if (answer !== cap.a + cap.b) { setCap(newCaptcha()); toast.error(t.errCaptcha); return; }
     setLoading(true);
     try {
       const res = await send({ data: {
-        name, phone, lang,
+        name, phone, lang, consent: true,
         service: String(fd.get("service") ?? "") || undefined,
         message: String(fd.get("message") ?? "").trim() || undefined,
         website: String(fd.get("website") ?? ""),
@@ -218,6 +221,12 @@ function LeadForm({ lang }: { lang: Lang }) {
       </select>
       <textarea name="message" placeholder={t.message} maxLength={1000} rows={3} className={field} />
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0" />
+        <span>{t.consent1} {lang === "ru" ? ORG.name : "Bash Dent LLC"} {t.consent2}{" "}
+          <Link to="/privacy" className="underline">{t.policy}</Link>. {t.consent3}{" "}
+          <Link to="/privacy" hash="delete" className="underline">{t.withdraw}</Link>.</span>
+      </label>
       <label className="flex items-center gap-3 text-sm">
         <span>{t.captcha} <b className="text-lg">{cap.a} + {cap.b}</b> ?</span>
         <input name="answer" inputMode="numeric" required maxLength={2} className={`${field} w-20 text-center`} />

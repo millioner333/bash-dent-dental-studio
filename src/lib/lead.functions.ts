@@ -13,6 +13,7 @@ const schema = z.object({
   a: z.number().int(),
   b: z.number().int(),
   answer: z.number().int(),
+  consent: z.literal(true),
   website: z.string().max(0).optional(), // honeypot
 });
 
