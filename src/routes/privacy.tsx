@@ -42,7 +42,7 @@ function Privacy() {
         <p>Оператор персональных данных — {ORG.name}, стоматологическая клиника «Баш Дент».</p>
         <ul>
           <li>ИНН: {ORG.inn}</li>
-          <li>ОГРН: {ORG.ogrn}</li>
+          <li>ОГРНИП: {ORG.ogrn}</li>
           <li>Юридический адрес: {ORG.legalAddress}</li>
           <li>Телефон: {ORG.phone}</li>
           <li>E-mail по вопросам персональных данных: {ORG.email}</li>
