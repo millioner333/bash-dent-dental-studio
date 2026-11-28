@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Баш Дент — стоматологическая клиника в Кумертау" },
+      { name: "cryptoproc-verify", content: "cp_6a8f9d2c4e5b" },
       { name: "description", content: "Лечение, имплантация, отбеливание и ортодонтия в Кумертау. Запишитесь онлайн в «Баш Дент»." },
       { property: "og:title", content: "Баш Дент — стоматология в Кумертау" },
       { property: "og:description", content: "Современная стоматология без боли. Онлайн-запись на приём." },
