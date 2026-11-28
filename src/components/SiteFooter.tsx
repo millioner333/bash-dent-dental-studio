@@ -8,6 +8,7 @@ export function SiteFooter({ lang = "ru" }: { lang?: "ru" | "ba" | "en" }) {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5">
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link to="/privacy" className="underline-offset-4 hover:underline">{ru ? "Политика конфиденциальности" : ba ? "Конфиденциаллек сәйәсәте" : "Privacy policy"}</Link>
+          <Link to="/terms" className="underline-offset-4 hover:underline">{ru ? "Пользовательское соглашение" : ba ? "Ҡулланыусы килешеүе" : "Terms of use"}</Link>
           <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} className="underline-offset-4 hover:underline">{ru ? "Настройки cookie" : ba ? "Cookie көйләүҙәре" : "Cookie settings"}</button>
           <Link to="/privacy" hash="delete" className="underline-offset-4 hover:underline">{ru ? "Удалить мои данные" : ba ? "Мәғлүмәттәремде юйыу" : "Delete my data"}</Link>
         </div>
