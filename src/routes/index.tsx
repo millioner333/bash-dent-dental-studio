@@ -42,11 +42,11 @@ function Index() {
   const [lang, setLang] = useState<Lang>("ru");
   useEffect(() => {
     const saved = localStorage.getItem("lang");
-    if (saved === "ru" || saved === "en") setLang(saved);
+    if (saved === "ru" || saved === "ba" || saved === "en") setLang(saved);
   }, []);
   useEffect(() => {
     localStorage.setItem("lang", lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "ba" ? "ba" : lang;
   }, [lang]);
   useReveal();
   const t = dict[lang];
@@ -57,7 +57,7 @@ function Index() {
         <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full glass px-4 py-2 text-deep-foreground md:px-6">
           <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold md:text-xl">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-primary text-primary-foreground">🦷</span>
-            {lang === "ru" ? "Баш Дент" : "Bash Dent"}
+            {lang === "en" ? "Bash Dent" : "Баш Дент"}
           </a>
           <nav className="hidden gap-6 text-sm md:flex">
             <a href="#services" className="opacity-90 hover:opacity-100">{t.nav.services}</a>
@@ -67,8 +67,8 @@ function Index() {
           </nav>
           <div className="flex items-center gap-2">
             <div className="flex rounded-full bg-deep/40 p-1 text-xs font-semibold">
-              {(["ru", "en"] as const).map((l) => (
-                <button key={l} onClick={() => setLang(l)} aria-label={l === "ru" ? "Русский" : "English"}
+              {(["ru", "ba", "en"] as const).map((l) => (
+                <button key={l} onClick={() => setLang(l)} aria-label={l === "ru" ? "Русский" : l === "ba" ? "Башҡортса" : "English"}
                   className={`rounded-full px-3 py-1 transition ${lang === l ? "bg-deep-foreground text-deep" : "text-deep-foreground"}`}>
                   {l.toUpperCase()}
                 </button>
@@ -126,7 +126,7 @@ function Index() {
       <section id="about" className="bg-secondary py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div className="reveal relative">
-            <img src={dentistImg} alt={lang === "ru" ? "Врач клиники Баш Дент" : "Bash Dent dentist"} width={896} height={1152} loading="lazy" className="rounded-[2rem] object-cover shadow-elegant" />
+            <img src={dentistImg} alt={lang === "en" ? "Bash Dent dentist" : "Врач клиники Баш Дент"} width={896} height={1152} loading="lazy" className="rounded-[2rem] object-cover shadow-elegant" />
             <div className="animate-float absolute -bottom-6 -right-2 rounded-2xl bg-card p-4 shadow-elegant md:-right-6">
               <div className="flex gap-0.5 text-accent">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
               <div className="mt-1 text-sm font-semibold">4.9 / 5</div>
@@ -224,7 +224,7 @@ function LeadForm({ lang }: { lang: Lang }) {
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0" />
-        <span>{t.consent1} {lang === "ru" ? ORG.name : "Bash Dent LLC"} {t.consent2}{" "}
+        <span>{t.consent1} {lang === "en" ? "Bash Dent" : ORG.name} {t.consent2}{" "}
           <Link to="/privacy" className="underline">{t.policy}</Link>. {t.consent3}{" "}
           <Link to="/privacy" hash="delete" className="underline">{t.withdraw}</Link>.</span>
       </label>

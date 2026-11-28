@@ -9,7 +9,7 @@ const schema = z.object({
   phone: z.string().trim().min(5).max(30).regex(/^[0-9+()\-\s]+$/),
   service: z.string().trim().max(100).optional(),
   message: z.string().trim().max(1000).optional(),
-  lang: z.enum(["ru", "en"]),
+  lang: z.enum(["ru", "ba", "en"]),
   a: z.number().int(),
   b: z.number().int(),
   answer: z.number().int(),
