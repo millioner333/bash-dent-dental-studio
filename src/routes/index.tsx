@@ -90,7 +90,6 @@ function Index() {
           <p className="animate-rise mt-5 max-w-xl text-base opacity-90 md:text-lg" style={{ animationDelay: ".3s" }}>{t.hero.text}</p>
           <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".45s" }}>
             <a href="#book" className="rounded-full bg-gradient-primary px-7 py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-105">{t.hero.cta}</a>
-            <a href={`tel:${t.contacts.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-2 rounded-full glass px-7 py-4 font-semibold"><Phone className="h-4 w-4" />{t.hero.call}</a>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
             {t.stats.map(([n, l], i) => (
