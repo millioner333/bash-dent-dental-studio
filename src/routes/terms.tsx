@@ -10,6 +10,7 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: "Пользовательское соглашение «Баш Дент»" },
       { property: "og:description", content: "Правила пользования сайтом, онлайн-записью и материалами клиники «Баш Дент»." },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Terms,
