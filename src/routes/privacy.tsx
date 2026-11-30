@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { ORG, OPEN_COOKIE_SETTINGS } from "@/lib/legal";
-import { newCaptcha } from "@/lib/captcha";
+import { useCaptcha } from "@/hooks/use-captcha";
 import { sendPrivacyRequest } from "@/lib/privacy.functions";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -55,6 +55,7 @@ function Privacy() {
             <tbody>
               <tr><td>Запись на приём и обратный звонок администратора</td><td>Имя, номер телефона, выбранная услуга, комментарий</td><td>Ваше согласие (п. 1 ч. 1 ст. 6 152-ФЗ)</td><td>До 1 года с момента заявки, либо до отзыва согласия</td></tr>
               <tr><td>Исполнение запроса о ваших данных (удаление, отзыв согласия)</td><td>Имя, номер телефона, суть запроса</td><td>Исполнение требований закона</td><td>3 года — для подтверждения исполнения запроса</td></tr>
+              <tr><td>Защита форм от автоматических отправок</td><td>IP-адрес и время отправки</td><td>Законный интерес — безопасность сайта (п. 7 ч. 1 ст. 6 152-ФЗ)</td><td>До 10 минут в памяти сервера, без записи в базу данных</td></tr>
               <tr><td>Статистика посещаемости сайта</td><td>Посещённые страницы, источник перехода, страна, браузер, ОС, тип устройства, время на странице, скорость загрузки, ошибки; клики — только после согласия</td><td>Ваше согласие на аналитические cookie</td><td>Подробные данные — 90 дней, сводная статистика — 1 год</td></tr>
             </tbody>
           </table>
@@ -96,10 +97,9 @@ function Privacy() {
 
 function DeleteForm() {
   const send = useServerFn(sendPrivacyRequest);
-  const [cap, setCap] = useState({ a: 3, b: 4 });
+  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha();
   const [loading, setLoading] = useState(false);
   const ref = useRef<HTMLFormElement>(null);
-  useEffect(() => setCap(newCaptcha()), []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -108,15 +108,22 @@ function DeleteForm() {
     const phone = String(fd.get("phone") ?? "").trim();
     if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) { toast.error("Проверьте имя и телефон"); return; }
     if (fd.get("consent") !== "on") { toast.error("Отметьте согласие, чтобы мы могли обработать запрос"); return; }
+    if (!cap) { toast.error("Не удалось загрузить проверку. Обновите страницу."); return; }
     const answer = Number(fd.get("answer"));
-    if (answer !== cap.a + cap.b) { setCap(newCaptcha()); toast.error("Неверный ответ на проверку"); return; }
+    if (answer !== cap.a + cap.b) { void refreshCaptcha(); toast.error("Неверный ответ на проверку"); return; }
     setLoading(true);
     try {
-      const res = await send({ data: { name, phone, kind: String(fd.get("kind")) as "delete", consent: true, website: String(fd.get("website") ?? ""), a: cap.a, b: cap.b, answer } });
+      const res = await send({ data: {
+        name, phone, kind: String(fd.get("kind")) as "delete", consent: true,
+        website: String(fd.get("website") ?? ""), a: cap.a, b: cap.b, answer,
+        expiresAt: cap.expiresAt, signature: cap.signature,
+      } });
       if (res.ok) { toast.success("Запрос принят. Ответим в течение 10 рабочих дней."); ref.current?.reset(); }
-      else toast.error(res.error === "captcha" ? "Неверный ответ на проверку" : "Не удалось отправить. Позвоните нам, пожалуйста.");
+      else if (res.error === "captcha") toast.error("Неверный ответ на проверку");
+      else if (res.error === "rate") toast.error("Слишком много отправок. Попробуйте через 10 минут.");
+      else toast.error("Не удалось отправить. Позвоните нам, пожалуйста.");
     } catch { toast.error("Не удалось отправить. Позвоните нам, пожалуйста."); }
-    finally { setLoading(false); setCap(newCaptcha()); }
+    finally { setLoading(false); void refreshCaptcha(); }
   }
   const f = "w-full rounded-xl border bg-card px-4 py-3 outline-none focus:border-primary";
   return (
@@ -135,10 +142,10 @@ function DeleteForm() {
         <span>Согласен на обработку имени и телефона {ORG.name} для исполнения этого запроса по персональным данным.</span>
       </label>
       <label className="flex items-center gap-3 text-sm">
-        <span>Проверка: сколько будет <b className="text-lg">{cap.a} + {cap.b}</b> ?</span>
+        <span>Проверка: сколько будет <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
         <input name="answer" inputMode="numeric" required maxLength={2} className={`${f} w-20 text-center`} />
       </label>
-      <button disabled={loading} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
+      <button disabled={loading || captchaLoading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
     </form>
   );
 }

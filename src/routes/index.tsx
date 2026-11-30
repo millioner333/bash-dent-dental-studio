@@ -9,7 +9,7 @@ import heroImg from "@/assets/clinic-hero.jpg";
 import dentistImg from "@/assets/dentist.jpg";
 import heroVideo from "@/assets/clinic-hero.mp4.asset.json";
 import { dict, type Lang } from "@/lib/i18n";
-import { newCaptcha } from "@/lib/captcha";
+import { useCaptcha } from "@/hooks/use-captcha";
 import { sendLead } from "@/lib/lead.functions";
 
 export const Route = createFileRoute("/")({
@@ -181,10 +181,9 @@ function LeadForm({ lang }: { lang: Lang }) {
   const t = dict[lang].form;
   const services = dict[lang].services.items;
   const send = useServerFn(sendLead);
-  const [cap, setCap] = useState({ a: 3, b: 4 });
+  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha();
   const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  useEffect(() => setCap(newCaptcha()), []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -193,8 +192,9 @@ function LeadForm({ lang }: { lang: Lang }) {
     const phone = String(fd.get("phone") ?? "").trim();
     if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) { toast.error(t.errFields); return; }
     if (fd.get("consent") !== "on") { toast.error(t.errConsent); return; }
+    if (!cap) { toast.error(t.errSend); return; }
     const answer = Number(fd.get("answer"));
-    if (answer !== cap.a + cap.b) { setCap(newCaptcha()); toast.error(t.errCaptcha); return; }
+    if (answer !== cap.a + cap.b) { void refreshCaptcha(); toast.error(t.errCaptcha); return; }
     setLoading(true);
     try {
       const res = await send({ data: {
@@ -203,11 +203,14 @@ function LeadForm({ lang }: { lang: Lang }) {
         message: String(fd.get("message") ?? "").trim() || undefined,
         website: String(fd.get("website") ?? ""),
         a: cap.a, b: cap.b, answer,
+        expiresAt: cap.expiresAt, signature: cap.signature,
       } });
       if (res.ok) { toast.success(t.ok); formRef.current?.reset(); }
-      else toast.error(res.error === "captcha" ? t.errCaptcha : t.errSend);
+      else if (res.error === "captcha") toast.error(t.errCaptcha);
+      else if (res.error === "rate") toast.error(t.errRate);
+      else toast.error(t.errSend);
     } catch { toast.error(t.errSend); }
-    finally { setLoading(false); setCap(newCaptcha()); }
+    finally { setLoading(false); void refreshCaptcha(); }
   }
 
   const field = "w-full rounded-xl border border-deep-foreground/20 bg-deep-foreground/10 px-4 py-3 text-deep-foreground placeholder:text-deep-foreground/50 outline-none focus:border-primary-glow";
@@ -228,10 +231,10 @@ function LeadForm({ lang }: { lang: Lang }) {
           <Link to="/privacy" hash="delete" className="underline">{t.withdraw}</Link>.</span>
       </label>
       <label className="flex items-center gap-3 text-sm">
-        <span>{t.captcha} <b className="text-lg">{cap.a} + {cap.b}</b> ?</span>
+        <span>{t.captcha} <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
         <input name="answer" inputMode="numeric" required maxLength={2} className={`${field} w-20 text-center`} />
       </label>
-      <button disabled={loading} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
+      <button disabled={loading || captchaLoading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
         {loading ? t.sending : t.submit}
       </button>
     </form>
