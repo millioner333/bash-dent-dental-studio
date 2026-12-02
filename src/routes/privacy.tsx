@@ -144,7 +144,7 @@ function DeleteForm() {
       </label>
       <label className="flex items-center gap-3 text-sm">
         <span>Проверка: сколько будет <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
-        <input name="answer" inputMode="numeric" required maxLength={2} className={`${f} w-20 text-center`} />
+        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" required maxLength={2} className={`${f} w-20 text-center`} />
       </label>
       <button disabled={loading || captchaLoading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
     </form>
