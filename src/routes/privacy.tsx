@@ -1,10 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
+import { RefreshCw } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { ORG, OPEN_COOKIE_SETTINGS } from "@/lib/legal";
 import { useCaptcha } from "@/hooks/use-captcha";
 import { sendPrivacyRequest } from "@/lib/privacy.functions";
+import { getCaptchaChallenge } from "@/lib/captcha.functions";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/privacy")({
@@ -19,8 +21,12 @@ export const Route = createFileRoute("/privacy")({
     ],
     links: [{ rel: "canonical", href: "https://kumertau-smile-studio.lovable.app/privacy" }],
   }),
+  // The captcha task is rendered into the page on the server, so it shows without an extra request.
+  loader: () => getCaptchaChallenge().catch(() => null),
   component: Privacy,
 });
+
+const routeApi = getRouteApi("/privacy");
 
 function H({ id, children }: { id?: string; children: React.ReactNode }) {
   return <h2 id={id} className="mt-10 scroll-mt-24 text-2xl font-bold">{children}</h2>;
@@ -98,7 +104,7 @@ function Privacy() {
 
 function DeleteForm() {
   const send = useServerFn(sendPrivacyRequest);
-  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha();
+  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha(routeApi.useLoaderData());
   const [loading, setLoading] = useState(false);
   const ref = useRef<HTMLFormElement>(null);
 
@@ -144,9 +150,13 @@ function DeleteForm() {
       </label>
       <label className="flex items-center gap-3 text-sm">
         <span>Проверка: сколько будет <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
-        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" required maxLength={2} className={`${f} w-20 text-center`} />
+        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} className={`${f} w-20 text-center`} />
+        <button type="button" onClick={() => void refreshCaptcha()} disabled={captchaLoading} aria-label="Другой пример" title="Другой пример"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border bg-card transition hover:bg-muted disabled:opacity-60">
+          <RefreshCw className={`h-5 w-5 ${captchaLoading ? "animate-spin" : ""}`} />
+        </button>
       </label>
-      <button disabled={loading || captchaLoading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
+      <button disabled={loading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
     </form>
   );
 }

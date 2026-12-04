@@ -1,27 +1,44 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getCaptchaChallenge } from "@/lib/captcha.functions";
 import type { CaptchaChallenge } from "@/lib/captcha";
 
-export function useCaptcha() {
+const RETRY_DELAYS_MS = [1_500, 4_000, 10_000];
+
+/**
+ * `initial` comes from the route loader, so the task is already in the server-rendered page and
+ * the form works even when the first browser request is slow or fails (seen on mobile networks).
+ */
+export function useCaptcha(initial: CaptchaChallenge | null = null) {
   const getChallenge = useServerFn(getCaptchaChallenge);
-  const [challenge, setChallenge] = useState<CaptchaChallenge | null>(null);
+  const [challenge, setChallenge] = useState<CaptchaChallenge | null>(initial);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const attempt = useRef(0);
 
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
       setChallenge(await getChallenge());
+      setFailed(false);
+      attempt.current = 0;
     } catch {
-      setChallenge(null);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
   }, [getChallenge]);
 
+  // No task yet (loader failed): ask the server, retrying a few times with growing pauses.
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    if (challenge || loading) return;
+    if (!failed) { void refresh(); return; }
+    const delay = RETRY_DELAYS_MS[attempt.current];
+    if (delay === undefined) return;
+    attempt.current += 1;
+    const timer = setTimeout(() => void refresh(), delay);
+    return () => clearTimeout(timer);
+  }, [challenge, loading, failed, refresh]);
 
   // Fetch a new task shortly before the old one expires, and when the tab regains focus after expiry.
   useEffect(() => {
@@ -38,5 +55,5 @@ export function useCaptcha() {
     };
   }, [challenge, refresh]);
 
-  return { challenge, loading, refresh };
+  return { challenge, loading, failed: failed && !challenge, refresh };
 }

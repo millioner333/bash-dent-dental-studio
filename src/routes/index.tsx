@@ -1,16 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ORG } from "@/lib/legal";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star } from "lucide-react";
+import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star, RefreshCw } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
 import dentistImg from "@/assets/dentist.jpg";
 import heroVideo from "@/assets/clinic-hero.mp4.asset.json";
 import { dict, type Lang } from "@/lib/i18n";
 import { useCaptcha } from "@/hooks/use-captcha";
 import { sendLead } from "@/lib/lead.functions";
+import { getCaptchaChallenge } from "@/lib/captcha.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,8 +27,12 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: "https://kumertau-smile-studio.lovable.app/" }],
   }),
+  // The captcha task is rendered into the page on the server, so it shows without an extra request.
+  loader: () => getCaptchaChallenge().catch(() => null),
   component: Index,
 });
+
+const routeApi = getRouteApi("/");
 
 const icons = [Stethoscope, Crown, Sparkles, Smile, ShieldCheck, Baby];
 
@@ -183,7 +188,7 @@ function LeadForm({ lang }: { lang: Lang }) {
   const t = dict[lang].form;
   const services = dict[lang].services.items;
   const send = useServerFn(sendLead);
-  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha();
+  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha(routeApi.useLoaderData());
   const [loading, setLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -234,9 +239,13 @@ function LeadForm({ lang }: { lang: Lang }) {
       </label>
       <label className="flex items-center gap-3 text-sm">
         <span>{t.captcha} <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
-        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" required maxLength={2} className={`${field} w-20 text-center`} />
+        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} className={`${field} w-20 text-center`} />
+        <button type="button" onClick={() => void refreshCaptcha()} disabled={captchaLoading} aria-label={t.captchaNew} title={t.captchaNew}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-deep-foreground/20 transition hover:bg-deep-foreground/10 disabled:opacity-60">
+          <RefreshCw className={`h-5 w-5 ${captchaLoading ? "animate-spin" : ""}`} />
+        </button>
       </label>
-      <button disabled={loading || captchaLoading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
+      <button disabled={loading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
         {loading ? t.sending : t.submit}
       </button>
     </form>

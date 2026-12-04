@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Captcha tasks are loaded in the route loader of every page with a form and passed to useCaptcha(initial); the hook retries failed requests. Why: a single browser request left the task as "…" on mobile networks.
