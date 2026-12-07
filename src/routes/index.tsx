@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star, RefreshCw } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
 import dentistImg from "@/assets/dentist.jpg";
-import heroVideo from "@/assets/clinic-hero.mp4.asset.json";
 import { dict, type Lang } from "@/lib/i18n";
 import { useCaptcha } from "@/hooks/use-captcha";
 import { sendLead } from "@/lib/lead.functions";
@@ -87,7 +86,7 @@ function Index() {
       </header>
 
       <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden bg-deep text-deep-foreground">
-        <video className="absolute inset-0 h-full w-full object-cover" src={heroVideo.url} poster={heroImg} autoPlay muted loop playsInline />
+        <video className="absolute inset-0 h-full w-full object-cover" src="/videos/clinic-hero.mp4" poster={heroImg} preload="auto" autoPlay muted loop playsInline />
         <div className="absolute inset-0 bg-gradient-hero" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-32 md:pb-24">
           <span className="animate-rise inline-block rounded-full glass px-4 py-1 text-sm">{t.hero.tag}</span>
