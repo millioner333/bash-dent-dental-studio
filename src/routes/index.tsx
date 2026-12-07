@@ -237,14 +237,20 @@ function LeadForm({ lang }: { lang: Lang }) {
           <Link to="/privacy" className="underline">{t.policy}</Link>. {t.consent3}{" "}
           <Link to="/privacy" hash="delete" className="underline">{t.withdraw}</Link>.</span>
       </label>
-      <label className="flex items-center gap-3 text-sm">
-        <span>{t.captcha} <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
-        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} className={`${field} w-20 text-center`} />
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 text-sm">
+        <label htmlFor="lead-captcha" className="min-w-0">
+          {t.captcha}{" "}
+          {cap
+            ? <b className="whitespace-nowrap text-2xl font-bold tabular-nums">{cap.a} + {cap.b} = ?</b>
+            : <span className="text-deep-foreground/70">{captchaLoading ? "…" : t.captchaFailed}</span>}
+        </label>
+        <input id="lead-captcha" key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} autoComplete="off"
+          className="h-12 w-16 rounded-xl border border-deep-foreground/20 bg-deep-foreground/10 text-center text-xl text-deep-foreground outline-none focus:border-primary-glow" />
         <button type="button" onClick={() => void refreshCaptcha()} disabled={captchaLoading} aria-label={t.captchaNew} title={t.captchaNew}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-deep-foreground/20 transition hover:bg-deep-foreground/10 disabled:opacity-60">
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-deep-foreground/20 transition hover:bg-deep-foreground/10 disabled:opacity-60">
           <RefreshCw className={`h-5 w-5 ${captchaLoading ? "animate-spin" : ""}`} />
         </button>
-      </label>
+      </div>
       <button disabled={loading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
         {loading ? t.sending : t.submit}
       </button>

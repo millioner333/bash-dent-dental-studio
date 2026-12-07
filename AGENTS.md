@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Captcha tasks are loaded in the route loader of every page with a form and passed to useCaptcha(initial); the hook retries failed requests. Why: a single browser request left the task as "…" on mobile networks.
+- Captcha refresh timing counts from when the browser received the task on its own clock (captchaRefreshDelay), never from the server's expiresAt. Why: phones with a wrong clock reloaded the task in an endless loop.

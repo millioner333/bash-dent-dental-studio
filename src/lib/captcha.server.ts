@@ -1,6 +1,6 @@
-import { isCaptchaValid, type CaptchaChallenge } from "./captcha";
+import { CAPTCHA_TTL_MS, isCaptchaValid, type CaptchaChallenge } from "./captcha";
 
-export const CAPTCHA_TTL_MS = 5 * 60 * 1000;
+export { CAPTCHA_TTL_MS } from "./captcha";
 
 type CaptchaAnswer = CaptchaChallenge & { answer: number };
 

@@ -148,14 +148,20 @@ function DeleteForm() {
         <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0" />
         <span>Согласен на обработку имени и телефона {ORG.name} для исполнения этого запроса по персональным данным.</span>
       </label>
-      <label className="flex items-center gap-3 text-sm">
-        <span>Проверка: сколько будет <b className="text-lg">{cap ? `${cap.a} + ${cap.b}` : "…"}</b> ?</span>
-        <input key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} className={`${f} w-20 text-center`} />
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 text-sm">
+        <label htmlFor="privacy-captcha" className="min-w-0">
+          Проверка: сколько будет{" "}
+          {cap
+            ? <b className="whitespace-nowrap text-2xl font-bold tabular-nums">{cap.a} + {cap.b} = ?</b>
+            : <span className="text-muted-foreground">{captchaLoading ? "…" : "пример не загрузился — нажмите ↻"}</span>}
+        </label>
+        <input id="privacy-captcha" key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} autoComplete="off"
+          className="h-12 w-16 rounded-xl border bg-card text-center text-xl outline-none focus:border-primary" />
         <button type="button" onClick={() => void refreshCaptcha()} disabled={captchaLoading} aria-label="Другой пример" title="Другой пример"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border bg-card transition hover:bg-muted disabled:opacity-60">
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border bg-card transition hover:bg-muted disabled:opacity-60">
           <RefreshCw className={`h-5 w-5 ${captchaLoading ? "animate-spin" : ""}`} />
         </button>
-      </label>
+      </div>
       <button disabled={loading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground disabled:opacity-60">{loading ? "Отправляем…" : "Отправить запрос"}</button>
     </form>
   );
