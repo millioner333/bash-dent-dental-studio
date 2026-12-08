@@ -32,6 +32,15 @@ export const sendLead = createServerFn({ method: "POST" })
     if (!rate.allowed) {
       return { ok: false, error: "rate" as const, retryAfterSeconds: rate.retryAfterSeconds };
     }
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: saved, error: saveError } = await supabaseAdmin.from("appointments").insert({
+      name: data.name, phone: data.phone, service: data.service ?? null,
+      message: data.message ?? null, lang: data.lang,
+    }).select("id").single();
+    if (saveError) console.error("Failed to save appointment");
+    const markSent = async () => {
+      if (saved) await supabaseAdmin.from("appointments").update({ telegram_sent: true }).eq("id", saved.id);
+    };
     const text = [
       "🦷 <b>Новая заявка — Баш Дент</b>",
       `👤 Имя: ${esc(data.name)}`,
@@ -52,6 +61,7 @@ export const sendLead = createServerFn({ method: "POST" })
         console.error(`Telegram sendMessage failed with status ${res.status}`);
         return { ok: false, error: "send" as const };
       }
+      await markSent();
       return { ok: true as const };
     } catch {
       console.error("Telegram sendMessage failed or timed out");
