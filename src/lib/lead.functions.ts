@@ -41,17 +41,6 @@ export const sendLead = createServerFn({ method: "POST" })
     const markSent = async () => {
       if (saved) await supabaseAdmin.from("appointments").update({ telegram_sent: true }).eq("id", saved.id);
     };
-    if (saved) {
-      try {
-        const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-        await sendTemplateEmail("new-appointment", "kogarov92@mail.ru", {
-          templateData: { name: data.name, phone: data.phone, service: data.service, message: data.message, lang: data.lang },
-          idempotencyKey: `new-appointment-${saved.id}`,
-        });
-      } catch {
-        console.error("Appointment email failed");
-      }
-    }
     const text = [
       "🦷 <b>Новая заявка — Баш Дент</b>",
       `👤 Имя: ${esc(data.name)}`,
