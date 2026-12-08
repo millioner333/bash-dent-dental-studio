@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SimpleCaptcha } from "@/components/SimpleCaptcha";
 import { useEffect, useState } from "react";
 import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
@@ -97,6 +96,9 @@ function Index() {
 
       <section id="services" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <div className="reveal text-center">
+          <a href="tel:+79659433560" className="mb-5 inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2 text-base font-semibold text-primary transition hover:bg-gradient-primary hover:text-primary-foreground">
+            <Phone className="h-4 w-4" />{t.services.callUs}: +7 (965) 943-35-60
+          </a>
           <h2 className="text-3xl font-bold md:text-5xl">{t.services.title}</h2>
           <p className="mt-3 text-muted-foreground">{t.services.sub}</p>
         </div>
@@ -160,7 +162,6 @@ function Index() {
         </div>
       </section>
 
-      <SimpleCaptcha lang={lang} />
       <SiteFooter lang={lang} />
     </div>
   );

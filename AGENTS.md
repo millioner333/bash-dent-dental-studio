@@ -33,4 +33,3 @@ use the editor.
 - Captcha refresh timing counts from when the browser received the task on its own clock (captchaRefreshDelay), never from the server's expiresAt. Why: phones with a wrong clock reloaded the task in an endless loop.
 - Serve the first-screen animation from public/videos with preload="auto" and an immediately rendered video element. Why: keep the animation same-origin and start loading without a lazy-loading gate.
 - Keep the homepage informational, with clinic contacts but no appointment form, booking links, or captcha loader. Why: the appointment intake UI was removed at the user's request.
-- The standalone homepage captcha runs locally in SimpleCaptcha and never calls submission services; it is not a server security gate. Why: visitors requested a simple check without appointment data or Telegram messages.
