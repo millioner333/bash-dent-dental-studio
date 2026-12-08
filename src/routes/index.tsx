@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SimpleCaptcha } from "@/components/SimpleCaptcha";
 import { useEffect, useState } from "react";
 import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
@@ -159,6 +160,7 @@ function Index() {
         </div>
       </section>
 
+      <SimpleCaptcha lang={lang} />
       <SiteFooter lang={lang} />
     </div>
   );
