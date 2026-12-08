@@ -32,3 +32,4 @@ use the editor.
 - Captcha tasks are loaded in the route loader of every page with a form and passed to useCaptcha(initial); the hook retries failed requests. Why: a single browser request left the task as "…" on mobile networks.
 - Captcha refresh timing counts from when the browser received the task on its own clock (captchaRefreshDelay), never from the server's expiresAt. Why: phones with a wrong clock reloaded the task in an endless loop.
 - Serve the first-screen animation from public/videos with preload="auto" and an immediately rendered video element. Why: keep the animation same-origin and start loading without a lazy-loading gate.
+- Booking requests are saved to the appointments table, emailed to the clinic via the new-appointment template (fixed recipient), then sent to Telegram; email/save failures never block Telegram. Why: owner wants all three channels.
