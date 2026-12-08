@@ -1,16 +1,10 @@
-import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ORG } from "@/lib/legal";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { toast } from "sonner";
-import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star, RefreshCw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
 import dentistImg from "@/assets/dentist.jpg";
 import { dict, type Lang } from "@/lib/i18n";
-import { useCaptcha } from "@/hooks/use-captcha";
-import { sendLead } from "@/lib/lead.functions";
-import { getCaptchaChallenge } from "@/lib/captcha.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,20 +12,16 @@ export const Route = createFileRoute("/")({
       { title: "Баш Дент — стоматологическая клиника в Кумертау" },
       { name: "cryptoproc-verify", content: "cp_6a8f9d2c4e5b" },
       { name: "google-site-verification", content: "eUjU3dYXl1cmHbjhhkgoFfS9nan2x2v7gstW_KT9gts" },
-      { name: "description", content: "Лечение, имплантация, отбеливание и ортодонтия в Кумертау. Запишитесь онлайн в «Баш Дент»." },
+      { name: "description", content: "Лечение, имплантация, отбеливание и ортодонтия в Кумертау. Услуги и контакты клиники «Баш Дент»." },
       { property: "og:title", content: "Баш Дент — стоматология в Кумертау" },
-      { property: "og:description", content: "Современная стоматология без боли. Онлайн-запись на приём." },
+      { property: "og:description", content: "Современная стоматология в Кумертау. Услуги и контакты клиники «Баш Дент»." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://kumertau-smile-studio.lovable.app/" }],
   }),
-  // The captcha task is rendered into the page on the server, so it shows without an extra request.
-  loader: () => getCaptchaChallenge().catch(() => null),
   component: Index,
 });
-
-const routeApi = getRouteApi("/");
 
 const icons = [Stethoscope, Crown, Sparkles, Smile, ShieldCheck, Baby];
 
@@ -80,7 +70,6 @@ function Index() {
                 </button>
               ))}
             </div>
-            <a href="#book" className="hidden rounded-full bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:inline-block">{t.nav.book}</a>
           </div>
         </div>
       </header>
@@ -94,9 +83,6 @@ function Index() {
             {t.hero.title1} <em className="text-primary-glow">{t.hero.title2}</em>
           </h1>
           <p className="animate-rise mt-5 max-w-xl text-base opacity-90 md:text-lg" style={{ animationDelay: ".3s" }}>{t.hero.text}</p>
-          <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".45s" }}>
-            <a href="#book" className="rounded-full bg-gradient-primary px-7 py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-105">{t.hero.cta}</a>
-          </div>
           <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
             {t.stats.map(([n, l], i) => (
               <div key={i} className="animate-rise rounded-2xl glass p-4" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
@@ -162,97 +148,18 @@ function Index() {
         </div>
       </section>
 
-      <section id="book" className="bg-deep py-20 text-deep-foreground md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
-          <div className="reveal">
-            <h2 className="text-3xl font-bold md:text-5xl">{t.form.title}</h2>
-            <p className="mt-4 opacity-80">{t.form.sub}</p>
-            <div id="contacts" className="mt-10 space-y-4">
-              <h3 className="text-2xl font-bold">{t.contacts.title}</h3>
-              <p className="flex items-center gap-3"><MapPin className="h-5 w-5 text-primary-glow" />{t.contacts.address}</p>
-              <p className="flex items-center gap-3"><Clock className="h-5 w-5 text-primary-glow" />{t.contacts.hours}</p>
-              <a href={`tel:${t.contacts.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3"><Phone className="h-5 w-5 text-primary-glow" />{t.contacts.phone}</a>
-            </div>
+      <section id="contacts" className="bg-deep py-20 text-deep-foreground md:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="reveal space-y-4">
+            <h2 className="text-3xl font-bold md:text-5xl">{t.contacts.title}</h2>
+            <p className="flex items-center gap-3"><MapPin className="h-5 w-5 shrink-0 text-primary-glow" />{t.contacts.address}</p>
+            <p className="flex items-center gap-3"><Clock className="h-5 w-5 shrink-0 text-primary-glow" />{t.contacts.hours}</p>
+            <a href={`tel:${t.contacts.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3"><Phone className="h-5 w-5 shrink-0 text-primary-glow" />{t.contacts.phone}</a>
           </div>
-          <LeadForm lang={lang} />
         </div>
       </section>
 
       <SiteFooter lang={lang} />
     </div>
-  );
-}
-
-function LeadForm({ lang }: { lang: Lang }) {
-  const t = dict[lang].form;
-  const services = dict[lang].services.items;
-  const send = useServerFn(sendLead);
-  const { challenge: cap, loading: captchaLoading, refresh: refreshCaptcha } = useCaptcha(routeApi.useLoaderData());
-  const [loading, setLoading] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const name = String(fd.get("name") ?? "").trim();
-    const phone = String(fd.get("phone") ?? "").trim();
-    if (name.length < 2 || !/^[0-9+()\-\s]{5,30}$/.test(phone)) { toast.error(t.errFields); return; }
-    if (fd.get("consent") !== "on") { toast.error(t.errConsent); return; }
-    if (!cap) { toast.error(t.errSend); return; }
-    const answer = Number(fd.get("answer"));
-    if (answer !== cap.a + cap.b) { void refreshCaptcha(); toast.error(t.errCaptcha); return; }
-    setLoading(true);
-    try {
-      const res = await send({ data: {
-        name, phone, lang, consent: true,
-        service: String(fd.get("service") ?? "") || undefined,
-        message: String(fd.get("message") ?? "").trim() || undefined,
-        website: String(fd.get("website") ?? ""),
-        a: cap.a, b: cap.b, answer,
-        expiresAt: cap.expiresAt, signature: cap.signature,
-      } });
-      if (res.ok) { toast.success(t.ok); formRef.current?.reset(); }
-      else if (res.error === "captcha") toast.error(t.errCaptcha);
-      else if (res.error === "rate") toast.error(t.errRate);
-      else toast.error(t.errSend);
-    } catch { toast.error(t.errSend); }
-    finally { setLoading(false); void refreshCaptcha(); }
-  }
-
-  const field = "w-full rounded-xl border border-deep-foreground/20 bg-deep-foreground/10 px-4 py-3 text-deep-foreground placeholder:text-deep-foreground/50 outline-none focus:border-primary-glow";
-  return (
-    <form ref={formRef} onSubmit={onSubmit} className="reveal space-y-4 rounded-3xl glass p-6 md:p-8">
-      <input name="name" placeholder={t.name} maxLength={100} required className={field} />
-      <input name="phone" type="tel" placeholder={t.phone} maxLength={30} required className={field} />
-      <select name="service" defaultValue="" className={`${field} [&>option]:text-foreground`}>
-        <option value="">{t.choose}</option>
-        {services.map(([s]) => <option key={s} value={s}>{s}</option>)}
-      </select>
-      <textarea name="message" placeholder={t.message} maxLength={1000} rows={3} className={field} />
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0" />
-        <span>{t.consent1} {lang === "en" ? "Bash Dent" : ORG.name} {t.consent2}{" "}
-          <Link to="/privacy" className="underline">{t.policy}</Link>. {t.consent3}{" "}
-          <Link to="/privacy" hash="delete" className="underline">{t.withdraw}</Link>.</span>
-      </label>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 text-sm">
-        <label htmlFor="lead-captcha" className="min-w-0">
-          {t.captcha}{" "}
-          {cap
-            ? <b className="whitespace-nowrap text-2xl font-bold tabular-nums">{cap.a} + {cap.b} = ?</b>
-            : <span className="text-deep-foreground/70">{captchaLoading ? "…" : t.captchaFailed}</span>}
-        </label>
-        <input id="lead-captcha" key={cap?.signature ?? "none"} name="answer" inputMode="numeric" pattern="[0-9]*" required maxLength={2} autoComplete="off"
-          className="h-12 w-16 rounded-xl border border-deep-foreground/20 bg-deep-foreground/10 text-center text-xl text-deep-foreground outline-none focus:border-primary-glow" />
-        <button type="button" onClick={() => void refreshCaptcha()} disabled={captchaLoading} aria-label={t.captchaNew} title={t.captchaNew}
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-deep-foreground/20 transition hover:bg-deep-foreground/10 disabled:opacity-60">
-          <RefreshCw className={`h-5 w-5 ${captchaLoading ? "animate-spin" : ""}`} />
-        </button>
-      </div>
-      <button disabled={loading || !cap} className="w-full rounded-full bg-gradient-primary py-4 font-semibold text-primary-foreground shadow-elegant transition hover:scale-[1.02] disabled:opacity-60">
-        {loading ? t.sending : t.submit}
-      </button>
-    </form>
   );
 }
