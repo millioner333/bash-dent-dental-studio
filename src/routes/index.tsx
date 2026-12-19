@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect, useState } from "react";
 import { Sparkles, ShieldCheck, Smile, Crown, Baby, Stethoscope, Phone, MapPin, Clock, Check, Star } from "lucide-react";
 import heroImg from "@/assets/clinic-hero.jpg";
-import dentistImg from "@/assets/dentist.jpg";
+import dentistImg from "@/assets/clinic-orthodontist.jpg.asset.json";
 import { dict, type Lang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -120,7 +120,7 @@ function Index() {
       <section id="about" className="bg-secondary py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div className="reveal relative">
-            <img src={dentistImg} alt={lang === "en" ? "Bash Dent dentist" : "Врач клиники Баш Дент"} width={896} height={1152} loading="lazy" className="rounded-[2rem] object-cover shadow-elegant" />
+            <img src={dentistImg.url} alt={lang === "en" ? "Bash Dent dentist" : "Врач клиники Баш Дент"} width={843} height={1264} loading="lazy" className="h-auto w-full rounded-[2rem] object-cover shadow-elegant" />
           </div>
           <div className="reveal">
             <h2 className="text-3xl font-bold md:text-5xl">{t.about.title}</h2>
