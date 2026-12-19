@@ -121,10 +121,6 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div className="reveal relative">
             <img src={dentistImg} alt={lang === "en" ? "Bash Dent dentist" : "Врач клиники Баш Дент"} width={896} height={1152} loading="lazy" className="rounded-[2rem] object-cover shadow-elegant" />
-            <div className="animate-float absolute -bottom-6 -right-2 rounded-2xl bg-card p-4 shadow-elegant md:-right-6">
-              <div className="flex gap-0.5 text-accent">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <div className="mt-1 text-sm font-semibold">4.9 / 5</div>
-            </div>
           </div>
           <div className="reveal">
             <h2 className="text-3xl font-bold md:text-5xl">{t.about.title}</h2>
