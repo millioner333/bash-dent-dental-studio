@@ -13,7 +13,7 @@ export function SiteFooter({ lang = "ru" }: { lang?: "ru" | "ba" | "en" }) {
           <Link to="/privacy" hash="delete" className="underline-offset-4 hover:underline">{ru ? "Удалить мои данные" : ba ? "Мәғлүмәттәремде юйыу" : "Delete my data"}</Link>
         </div>
         <p className="text-deep-foreground">{ORG.name}<br />ИНН {ORG.inn}</p>
-        <p className="text-deep-foreground/50">© {new Date().getFullYear()} · ОГРНИП {ORG.ogrn}</p>
+        <p className="text-deep-foreground/50">© {new Date().getFullYear()} · ОГРН {ORG.ogrn}</p>
       </div>
     </footer>
   );

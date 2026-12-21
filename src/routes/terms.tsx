@@ -84,7 +84,7 @@ function Terms() {
         <ul>
           <li>{ORG.name}</li>
           <li>ИНН: {ORG.inn}</li>
-          <li>ОГРНИП: {ORG.ogrn}</li>
+          <li>ОГРН: {ORG.ogrn}</li>
           <li>Адрес: {ORG.legalAddress}</li>
           <li>Телефон: {ORG.phone}</li>
           <li>E-mail: {ORG.email}</li>
