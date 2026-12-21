@@ -19,7 +19,7 @@ export const dict = {
       ["Анна И.", "Хочется выразить большую благодарность этому стоматологу, быстро и качественно вылечил мне 7 зубов, я очень довольна!!!"],
     ] },
     form: { title: "Запись на приём", sub: "Оставьте заявку — администратор перезвонит в течение 15 минут", name: "Ваше имя", phone: "Телефон", service: "Услуга", choose: "Выберите услугу", message: "Комментарий (необязательно)", captcha: "Проверка: сколько будет", captchaNew: "Другой пример", captchaFailed: "пример не загрузился — нажмите ↻", submit: "Отправить заявку", sending: "Отправляем…", ok: "Спасибо! Мы скоро свяжемся с вами.", errCaptcha: "Неверный ответ на проверку", errRate: "Слишком много отправок. Попробуйте через 10 минут.", errSend: "Не удалось отправить. Позвоните нам, пожалуйста.", errFields: "Проверьте имя и телефон", errConsent: "Отметьте согласие на обработку данных", consent1: "Я даю согласие", consent2: "на обработку моего имени, телефона и комментария для записи на приём и обратного звонка администратора, на условиях", policy: "Политики конфиденциальности", consent3: "Согласие можно", withdraw: "отозвать в любой момент" },
-    contacts: { title: "Контакты", address: "г. Кумертау, ул. Ленина, 10", hours: "Пн–Сб: 9:00–20:00, Вс: выходной", phone: "+7 (347) 000-00-00" },
+    contacts: { title: "Контакты", address: "г. Кумертау, ул. Пушкина, 17", hours: "Пн–Пт: 09:00–21:00, Сб–Вс: 09:00–15:00", phone: "+7 (965) 943-35-60" },
     footer: "Стоматологическая клиника «Баш Дент», Кумертау",
   },
   ba: {
@@ -41,7 +41,7 @@ export const dict = {
       ["Анна И.", "Был стоматологҡа ҙур рәхмәт белдергем килә, 7 тешемде тиҙ һәм сифатлы дауаланы, мин бик ҡәнәғәт!!!"],
     ] },
     form: { title: "Ҡабул итеүгә яҙылыу", sub: "Ғариза ҡалдырығыҙ — администратор 15 минут эсендә кире шылтырата", name: "Исемегеҙ", phone: "Телефон", service: "Хеҙмәт", choose: "Хеҙмәтте һайлағыҙ", message: "Иҫкәрмә (мотлаҡ түгел)", captcha: "Тикшереү: нисә була", captchaNew: "Башҡа миҫал", captchaFailed: "миҫал йөкләнмәне — ↻ баҫығыҙ", submit: "Ғариза ебәреү", sending: "Ебәрәбеҙ…", ok: "Рәхмәт! Беҙ тиҙҙән һеҙгә шылтыратырбыҙ.", errCaptcha: "Тикшереүгә яуап дөрөҫ түгел", errRate: "Ебәреүҙәр бик күп. 10 минуттан һуң ҡабатлап ҡарағыҙ.", errSend: "Ебәреп булманы. Зинһар, беҙгә шылтыратығыҙ.", errFields: "Исемде һәм телефонды тикшерегеҙ", errConsent: "Мәғлүмәттәрҙе эшкәртеүгә ризалыҡ билдәһен ҡуйығыҙ", consent1: "Мин", consent2: "ҡабул итеүгә яҙылыу һәм администраторҙың кире шылтыратыуы өсөн исемемде, телефонымды һәм иҫкәрмәмде эшкәртеүгә ризалыҡ бирәм, шарттары —", policy: "Конфиденциаллек сәйәсәте", consent3: "Ризалыҡты", withdraw: "теләһә ҡайһы ваҡытта кире алырға мөмкин" },
-    contacts: { title: "Бәйләнеш", address: "Күмертау ҡ., Ленин урамы, 10", hours: "Дш–Шб: 9:00–20:00, Йш: ял көнө", phone: "+7 (347) 000-00-00" },
+    contacts: { title: "Бәйләнеш", address: "Күмертау ҡ., Пушкин урамы, 17", hours: "Дш–Йм: 09:00–21:00, Шб–Йш: 09:00–15:00", phone: "+7 (965) 943-35-60" },
     footer: "«Баш Дент» стоматология клиникаһы, Күмертау",
   },
   en: {
@@ -63,7 +63,7 @@ export const dict = {
       ["Anna I.", "I want to express my deep gratitude to this dentist — he treated 7 of my teeth quickly and with great quality, I'm very happy!!!"],
     ] },
     form: { title: "Book an appointment", sub: "Leave a request — our administrator will call you back within 15 minutes", name: "Your name", phone: "Phone", service: "Service", choose: "Choose a service", message: "Comment (optional)", captcha: "Quick check: what is", captchaNew: "Another example", captchaFailed: "example didn’t load — tap ↻", submit: "Send request", sending: "Sending…", ok: "Thank you! We'll contact you soon.", errCaptcha: "Wrong answer to the check", errRate: "Too many submissions. Please try again in 10 minutes.", errSend: "Couldn't send. Please call us.", errFields: "Please check your name and phone", errConsent: "Please tick the consent box", consent1: "I consent to", consent2: "processing my name, phone and comment to book an appointment and receive a call back from the administrator, under the", policy: "Privacy policy", consent3: "You can", withdraw: "withdraw consent at any time" },
-    contacts: { title: "Contacts", address: "10 Lenina St, Kumertau", hours: "Mon–Sat: 9:00–20:00, Sun: closed", phone: "+7 (347) 000-00-00" },
+    contacts: { title: "Contacts", address: "17 Pushkina St, Kumertau", hours: "Mon–Fri: 09:00–21:00, Sat–Sun: 09:00–15:00", phone: "+7 (965) 943-35-60" },
     footer: "Bash Dent dental clinic, Kumertau",
   },
 } as const;
