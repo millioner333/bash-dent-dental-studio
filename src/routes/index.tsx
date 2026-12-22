@@ -95,9 +95,14 @@ function Index() {
 
       <section id="services" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <div className="reveal text-center">
-          <a href="tel:+79659433560" className="mb-5 inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2 text-base font-semibold text-primary transition hover:bg-gradient-primary hover:text-primary-foreground">
-            <Phone className="h-4 w-4" />{t.services.callUs}: +7 (965) 943-35-60
-          </a>
+          <div className="mb-5 flex flex-col items-center gap-2">
+            <a href="tel:+79659433560" className="inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2 text-base font-semibold text-primary transition hover:bg-gradient-primary hover:text-primary-foreground">
+              <Phone className="h-4 w-4 shrink-0" />{t.services.callUs}: +7 (965) 943-35-60
+            </a>
+            <a href={`https://yandex.ru/maps/?text=${encodeURIComponent("г. Кумертау, ул. Пушкина, д. 17")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-primary underline underline-offset-4">
+              <MapPin className="h-4 w-4 shrink-0" />{t.services.showMap}
+            </a>
+          </div>
           <h2 className="text-3xl font-bold md:text-5xl">{t.services.title}</h2>
           <p className="mt-3 text-muted-foreground">{t.services.sub}</p>
         </div>
