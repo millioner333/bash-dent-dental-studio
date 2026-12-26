@@ -3,7 +3,6 @@ export const dict = {
   ru: {
     nav: { services: "Услуги", about: "О нас", reviews: "Отзывы", contacts: "Контакты", book: "Записаться" },
     hero: { tag: "Стоматология в Кумертау", title1: "Улыбка, которой", title2: "хочется делиться", text: "Современное лечение без боли и страха. Опытные врачи, цифровая диагностика и забота на каждом этапе.", cta: "Записаться на приём", call: "Позвонить" },
-    stats: [["0", "боли при лечении"]],
     services: { title: "Наши услуги", callUs: "Звонить по номеру", showMap: "Показать на карте", sub: "Всё для здоровья ваших зубов — в одной клинике", items: [
       ["Терапия", "Лечение кариеса и каналов под микроскопом", "от 2 500 ₽"],
       ["Имплантация", "Импланты премиум-класса с гарантией", "от 35 000 ₽"],
@@ -25,7 +24,6 @@ export const dict = {
   ba: {
     nav: { services: "Хеҙмәттәр", about: "Беҙ тураһында", reviews: "Баһалар", contacts: "Бәйләнеш", book: "Яҙылыу" },
     hero: { tag: "Күмертауҙағы стоматология", title1: "Бүлешкеһе килгән", title2: "йылмайыу", text: "Ауыртыуһыҙ һәм ҡурҡыуһыҙ заманса дауалау. Тәжрибәле табиптар, цифрлы диагностика һәм һәр аҙымда хәстәрлек.", cta: "Ҡабул итеүгә яҙылыу", call: "Шылтыратыу" },
-    stats: [["0", "дауалағанда ауыртыу"]],
     services: { title: "Беҙҙең хеҙмәттәр", callUs: "Шылтыратыу телефоны", showMap: "Картала күрһәтеү", sub: "Тештәрегеҙҙең һаулығы өсөн бөтәһе лә — бер клиникала", items: [
       ["Терапия", "Кариесты һәм каналдарҙы микроскоп аҫтында дауалау", "2 500 ₽-нан"],
       ["Имплантация", "Гарантиялы премиум-класлы импланттар", "35 000 ₽-нан"],
@@ -47,7 +45,6 @@ export const dict = {
   en: {
     nav: { services: "Services", about: "About", reviews: "Reviews", contacts: "Contacts", book: "Book now" },
     hero: { tag: "Dental clinic in Kumertau", title1: "A smile you", title2: "want to share", text: "Modern, painless, fear-free treatment. Experienced dentists, digital diagnostics and care at every step.", cta: "Book an appointment", call: "Call us" },
-    stats: [["0", "pain during treatment"]],
     services: { title: "Our services", callUs: "Call us at", showMap: "Show on map", sub: "Everything for healthy teeth — in one clinic", items: [
       ["Therapy", "Cavity and root canal treatment under a microscope", "from 2,500 ₽"],
       ["Implants", "Premium implants with warranty", "from 35,000 ₽"],

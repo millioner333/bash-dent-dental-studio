@@ -82,14 +82,6 @@ function Index() {
             {t.hero.title1} <em className="text-primary-glow">{t.hero.title2}</em>
           </h1>
           <p className="animate-rise mt-5 max-w-xl text-base opacity-90 md:text-lg" style={{ animationDelay: ".3s" }}>{t.hero.text}</p>
-          <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3">
-            {t.stats.map(([n, l], i) => (
-              <div key={i} className="animate-rise rounded-2xl glass p-4" style={{ animationDelay: `${0.6 + i * 0.1}s` }}>
-                <div className="font-display text-2xl font-bold md:text-3xl">{n}</div>
-                <div className="text-sm opacity-80">{l}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
