@@ -41,7 +41,7 @@ export function CookieBanner() {
         <div className="mt-4 space-y-3">
           {gpc && <p className="rounded-xl bg-secondary p-3 text-xs">Ваш браузер передаёт сигнал Global Privacy Control — аналитика и маркетинг отключены.</p>}
           <Row title="Технические (обязательные)" desc="Работа сайта, запоминание языка и вашего выбора. Всегда включены." />
-          <Row title="Аналитические" desc="Статистика посещений и кликов. Предоставляет Lovable." checked={sw.analytics} disabled={gpc} onChange={(v) => setSw({ ...sw, analytics: v })} />
+          <Row title="Аналитические" desc="Статистика посещений и кликов — Lovable и Яндекс Метрика. Метрика также записывает действия на сайте через Вебвизор, без содержимого полей формы." checked={sw.analytics} disabled={gpc} onChange={(v) => setSw({ ...sw, analytics: v })} />
           <Row title="Маркетинговые" desc="Реклама и оценка её эффективности. Сейчас на сайте не используются." checked={sw.advertising} disabled={gpc} onChange={(v) => setSw({ ...sw, advertising: v })} />
         </div>
       )}

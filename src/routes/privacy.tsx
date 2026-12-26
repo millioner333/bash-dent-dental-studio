@@ -77,10 +77,11 @@ function Privacy() {
         <H id="cookies">4. Cookie и статистика</H>
         <ul>
           <li><b>Технические</b> — нужны для работы сайта: запоминают язык и ваш выбор по cookie. Хранятся в вашем браузере. Отключить нельзя.</li>
-          <li><b>Аналитические</b> — статистика посещений, предоставляется платформой Lovable. Она не использует cookie, ничего не сохраняет на вашем устройстве, не хранит IP-адреса и не определяет вашу личность. Посещения страниц, время на странице, скорость и ошибки учитываются у всех посетителей; клики учитываются только после вашего согласия. Как Lovable обрабатывает данные — в <a className="text-primary underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">политике Lovable</a>.</li>
+          <li><b>Аналитические</b> — статистика посещений и действий на сайте, предоставляется Lovable и Яндекс Метрикой. Яндекс Метрика подключается только после согласия. Сведения об обработке данных платформой Lovable — в <a className="text-primary underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">политике Lovable</a>.</li>
           <li><b>Маркетинговые</b> — сейчас на сайте не используются. Если появятся, они будут включаться только с вашего согласия.</li>
         </ul>
         <p>Ваш выбор хранится в браузере до 12 месяцев. Изменить его можно в любой момент: <button className="text-primary underline" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}>настройки cookie</button>.</p>
+        <p>После согласия на аналитику подключается Яндекс Метрика (счётчик 115854449): просмотры страниц, переходы, карта кликов и Вебвизор для анализа действий на сайте. При отказе или отзыве согласия счётчик отключается. Содержимое формы запросов о персональных данных скрыто от Вебвизора; параметры поиска и фрагменты адреса страницы в события просмотра не передаются. Подробнее — в <a className="text-primary underline" href="https://yandex.ru/support/metrica/ru/general/confidential-data" target="_blank" rel="noreferrer">документации Яндекс Метрики о конфиденциальности</a>.</p>
 
         <H>5. Ваши права</H>
         <ul>
@@ -132,9 +133,9 @@ function DeleteForm() {
     } catch { toast.error("Не удалось отправить. Позвоните нам, пожалуйста."); }
     finally { setLoading(false); void refreshCaptcha(); }
   }
-  const f = "w-full rounded-xl border bg-card px-4 py-3 outline-none focus:border-primary";
+  const f = "ym-disable-keys w-full rounded-xl border bg-card px-4 py-3 outline-none focus:border-primary";
   return (
-    <form ref={ref} onSubmit={onSubmit} className="mt-4 space-y-4 rounded-3xl border bg-secondary p-6">
+    <form ref={ref} onSubmit={onSubmit} className="ym-hide-content ym-disable-submit ym-disable-clickmap mt-4 space-y-4 rounded-3xl border bg-secondary p-6">
       <p className="!mt-0 text-sm text-muted-foreground">Укажите имя и телефон, которые вы оставляли в заявке, — по ним мы найдём ваши данные.</p>
       <select name="kind" defaultValue="delete" className={f}>
         <option value="delete">Удалить мои персональные данные</option>

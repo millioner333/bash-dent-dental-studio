@@ -1,3 +1,5 @@
+import type { MetrikaWindow } from "./metrika";
+
 const REFUSAL_DAYS = 183;
 
 export type Purpose = "analytics" | "advertising";
@@ -105,6 +107,7 @@ export function applySignals(purpose: Purpose, choice: Choice) {
   if (globalPrivacyControl()) choice = "denied";
   if (purpose === "advertising" && choice === "denied") gtag("set", "user_data", null);
   gtag("consent", "update", Object.fromEntries(PURPOSES[purpose].map((signal) => [signal, choice])));
+  if (purpose === "analytics") (window as MetrikaWindow).__setMetrikaConsent?.(choice === "granted");
 }
 
 function restoreChoices(purposes: Purpose[]) {

@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CONSENT_DEFAULTS } from "../lib/consent-defaults";
 import { CookieBanner } from "@/components/CookieBanner";
+import { METRIKA_BOOTSTRAP, type MetrikaWindow } from "@/lib/metrika";
+import { canTrack, onConsentChange } from "@/lib/consent";
 
 function NotFoundComponent() {
   return (
@@ -99,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" },
       { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
     ],
-    scripts: [{ children: CONSENT_DEFAULTS }],
+    scripts: [{ children: CONSENT_DEFAULTS }, { children: METRIKA_BOOTSTRAP }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -123,6 +125,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    let disposed = false;
+    const sync = async () => {
+      const allowed = await canTrack("analytics");
+      if (!disposed) (window as MetrikaWindow).__setMetrikaConsent?.(allowed);
+    };
+    void sync();
+    const offConsent = onConsentChange(() => { void sync(); });
+    const offNavigation = router.subscribe("onResolved", () => {
+      (window as MetrikaWindow).__metrikaPageView?.();
+    });
+    return () => { disposed = true; offConsent(); offNavigation(); };
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
